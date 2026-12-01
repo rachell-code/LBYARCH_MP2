@@ -1,3 +1,2 @@
-.mp2.exe
-.mp2.obj
-.mp2a.obj
+*.exe
+*.obj
