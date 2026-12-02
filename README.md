@@ -11,3 +11,6 @@ two smaller images (10x10, 100x100) have very small execution times but as the i
 (1000x1000) its execution time increased since it needed to process more pixels.
 ## Program Output
 ![alt text](image-1.png)
+
+## Demo video
+https://drive.google.com/file/d/1wD8DOiZSkEQhUrAqVPO17508_GJ2vn1T/view?usp=sharing
