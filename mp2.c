@@ -2,9 +2,9 @@
 #include <stdlib.h>
 #include <time.h>
 
-#define HEIGHT 1000
-#define WIDTH 1000
-#define RUNS 30
+#define HEIGHT 3
+#define WIDTH 4
+#define RUNS 1
 
 extern void imgCvtGrayInttoFloat(int size, int* pixels, float* result);
 
@@ -72,11 +72,11 @@ int main() {
 	}
 
 	printf("INPUT (height = %d, width = %d): \n", HEIGHT, WIDTH);
-	//printInput(HEIGHT, WIDTH, pixels);
+	printInput(HEIGHT, WIDTH, pixels);
 	printf("\nRESULT: \n");
-	//printOutput(HEIGHT, WIDTH, result);
+	printOutput(HEIGHT, WIDTH, result);
 	printf("\nCORRECTNESS CHECK (conversion in C): \n");
-	//printOutput(HEIGHT, WIDTH, resultC);
+	printOutput(HEIGHT, WIDTH, resultC);
 	printf("\nAVERAGE EXECUTION TIME (%d run/s): %.6lf ms\n", RUNS, averageTime * 1000);
 	
 	free(result);
