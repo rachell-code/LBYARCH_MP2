@@ -2,9 +2,9 @@
 #include <stdlib.h>
 #include <time.h>
 
-#define HEIGHT 3
+#define HEIGHT 4
 #define WIDTH 4
-#define RUNS 1
+#define RUNS 30
 
 extern void imgCvtGrayInttoFloat(int size, int* pixels, float* result);
 
@@ -42,6 +42,14 @@ void printOutput(int height, int width, float *pixels) {
 	}
 }
 
+void convertToFloat(int height, int width, int *pixels, float *resultC) {
+	int i, j;
+	for(i = 0; i < height; i++) {
+		for(j = 0; j < width; j++) {
+			resultC[i * width + j] = pixels[i * width + j] / 255.0;
+		}
+	}
+}
 
 int main() {
 	//store input
@@ -53,7 +61,7 @@ int main() {
 	int i, j;
 	
 	clock_t start, end;
-	double averageTime;
+	double averageTime, averageTimeC;
 
 	generateInput(HEIGHT, WIDTH, pixels);
 	
@@ -65,11 +73,16 @@ int main() {
 	averageTime = ((double)(end - start)) / CLOCKS_PER_SEC / RUNS;
 
 	// Calculate output in C (CORRECTNESS CHECK)
-	for(i = 0; i < HEIGHT; i++) {
-		for(j = 0; j < WIDTH; j++) {
-			resultC[i * WIDTH + j] = pixels[i * WIDTH + j] / 255.0;
-		}
+	convertToFloat(HEIGHT, WIDTH, pixels, resultC);
+
+	/*
+	start = clock();
+	for(i = 0; i < RUNS; i++) {
+		convertToFloat(HEIGHT, WIDTH, pixels, resultC);
 	}
+	end = clock();
+	averageTimeC = ((double)(end - start)) / CLOCKS_PER_SEC / RUNS;
+	*/ 
 
 	printf("INPUT (height = %d, width = %d): \n", HEIGHT, WIDTH);
 	printInput(HEIGHT, WIDTH, pixels);
@@ -77,7 +90,8 @@ int main() {
 	printOutput(HEIGHT, WIDTH, result);
 	printf("\nCORRECTNESS CHECK (conversion in C): \n");
 	printOutput(HEIGHT, WIDTH, resultC);
-	printf("\nAVERAGE EXECUTION TIME (%d run/s): %.6lf ms\n", RUNS, averageTime * 1000);
+	printf("\nAVERAGE EXECUTION TIME (x86)(%d run/s): %.6lf ms\n", RUNS, averageTime * 1000);
+	//printf("\nAVERAGE EXECUTION TIME (C)(%d run/s): %.6lf ms\n", RUNS, averageTimeC * 1000);
 	
 	free(result);
 	free(resultC);
